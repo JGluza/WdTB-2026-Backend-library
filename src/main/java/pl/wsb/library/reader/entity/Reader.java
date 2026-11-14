@@ -1,7 +1,12 @@
 package pl.wsb.library.reader.entity;
 
 import jakarta.persistence.*;
+import pl.wsb.library.account.domain.UserAccount;
+import pl.wsb.library.loan.entity.Loan;
+
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "reader")
@@ -26,16 +31,26 @@ public class Reader {
     @Embedded
     private Address address;
 
+    // jeden-do-jednego: czytelnik może mieć konto użytkownika w systemie
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_account_id", unique = true)
+    private UserAccount account;
+
+    // jeden-do-wielu: wypożyczenia czytelnika (druga strona Loan.reader)
+    @OneToMany(mappedBy = "reader")
+    private List<Loan> loans = new ArrayList<>();
+
     protected Reader() {
     }
 
     public Reader(String fullName, String email, LocalDate registeredOn,
-                  Boolean active, Address address) {
+                  Boolean active, Address address, UserAccount account) {
         this.fullName = fullName;
         this.email = email;
         this.registeredOn = registeredOn;
         this.active = active;
         this.address = address;
+        this.account = account;
     }
 
     public Long getId() {
@@ -60,5 +75,13 @@ public class Reader {
 
     public Address getAddress() {
         return address;
+    }
+
+    public UserAccount getAccount() {
+        return account;
+    }
+
+    public List<Loan> getLoans() {
+        return loans;
     }
 }

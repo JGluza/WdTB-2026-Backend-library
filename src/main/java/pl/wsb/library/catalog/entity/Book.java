@@ -2,6 +2,12 @@ package pl.wsb.library.catalog.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import pl.wsb.library.loan.entity.Loan;
+
 @Entity
 @Table(name = "book")
 public class Book {
@@ -24,6 +30,17 @@ public class Book {
 
     @Column(name = "available", nullable = false)
     private Boolean available;
+
+    // wiele-do-wielu: książka ma wielu autorów, autor może napisać wiele książek
+    @ManyToMany
+    @JoinTable(name = "book_author",
+            joinColumns = @JoinColumn(name = "book_id"),
+            inverseJoinColumns = @JoinColumn(name = "author_id"))
+    private Set<Author> authors = new HashSet<>();
+
+    // jeden-do-wielu: historia wypożyczeń książki (druga strona Loan.book)
+    @OneToMany(mappedBy = "book")
+    private List<Loan> loans = new ArrayList<>();
 
     protected Book() {
     }
@@ -59,5 +76,13 @@ public class Book {
 
     public Boolean getAvailable() {
         return available;
+    }
+
+    public Set<Author> getAuthors() {
+        return authors;
+    }
+
+    public List<Loan> getLoans() {
+        return loans;
     }
 }
