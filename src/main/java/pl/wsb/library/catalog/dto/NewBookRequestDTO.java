@@ -17,6 +17,7 @@ public class NewBookRequestDTO {
     private String isbn;
 
     @NotNull
+    @Positive
     private Integer publicationYear;
 
     @NotNull
