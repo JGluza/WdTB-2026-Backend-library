@@ -18,4 +18,7 @@ public interface BookRepository extends JpaRepository<Book, Long> {
             order by b.title
             """)
     List<Book> booksWithLoanStatus(@Param("status") LoanStatus status);
+
+    // czy jest już książka o tym numerze ISBN
+    boolean existsByIsbn(String isbn);
 }
