@@ -69,6 +69,13 @@
         <ul>wszystkie relacje do jednego wiersza są LAZY, dodano LoanRepository z zapytaniami przez relacje,</ul>
         <ul>wygenerowano SCHEMAT.md z diagramem bazy.</ul>
       </li>
+      <li><b>LAB 04:</b>
+        <ul>dodano repozytoria dla wszystkich encji: BookRepository, AuthorRepository, ReaderRepository i LoanRepository,</ul>
+        <ul>P1: wypożyczenia czytelników mieszkających w podanym mieście, od najbliższego terminu zwrotu (zapytanie pochodne przez relację),</ul>
+        <ul>P2: książki, które mają co najmniej jedno wypożyczenie o podanym statusie, każda raz (@Query z JOIN),</ul>
+        <ul>P3: zestawienie, ile razy wypożyczono każdą książkę, od najczęściej wypożyczanej (GROUP BY i projekcja BookLoanCount),</ul>
+        <ul>do każdego pytania test @DataJpaTest, praca na gałęziach feature/… scalanych do main przez Pull Requesty.</ul>
+      </li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>
