@@ -78,6 +78,11 @@ public class Book {
         return available;
     }
 
+    // wypożyczona książka przestaje być dostępna (POST /api/loans/by-isbn)
+    public void markBorrowed() {
+        this.available = false;
+    }
+
     public Set<Author> getAuthors() {
         return authors;
     }

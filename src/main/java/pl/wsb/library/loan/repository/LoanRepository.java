@@ -6,7 +6,7 @@ import pl.wsb.library.loan.entity.Loan;
 
 import java.util.List;
 
-public interface  LoanRepository extends JpaRepository<Loan, Long> {
+public interface LoanRepository extends JpaRepository<Loan, Long> {
 
     // wypożyczenia czytelnika o podanym imieniu i nazwisku (zapytanie przez relację Loan.reader)
     List<Loan> findByReader_FullName(String fullName);

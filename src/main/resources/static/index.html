@@ -76,6 +76,14 @@
         <ul>P3: zestawienie, ile razy wypożyczono każdą książkę, od najczęściej wypożyczanej (GROUP BY i projekcja BookLoanCount),</ul>
         <ul>do każdego pytania test @DataJpaTest, praca na gałęziach feature/… scalanych do main przez Pull Requesty.</ul>
       </li>
+      <li><b>LAB 05:</b>
+        <ul>dodano serwisy BookService, LoanService i ReaderService oraz kontrolery REST (DTO zamiast encji, mapowanie metodą from w serwisie),</ul>
+        <ul>GET: lista czytelników <code>/api/readers</code>, czytelnik po id <code>/api/readers/{id}</code>, wyszukiwanie książek <code>/api/books/search?status=…</code>,</ul>
+        <ul>raport P3: ile razy wypożyczono każdą książkę <code>GET /api/loans/report/books</code>,</ul>
+        <ul>POST z walidacją (201): dodanie książki <code>/api/books</code>, czytelnika <code>/api/readers</code> i wypożyczenie po ISBN <code>/api/loans/by-isbn</code>,</ul>
+        <ul>PATCH: dezaktywacja czytelnika <code>/api/readers/{id}/deactivate</code>,</ul>
+        <ul>wspólna obsługa błędów ApiErrors (ProblemDetail): 404 dla nieistniejącej książki i czytelnika, 409 dla zajętego ISBN i e-maila, niedostępnej książki i nieaktywnego czytelnika.</ul>
+      </li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>

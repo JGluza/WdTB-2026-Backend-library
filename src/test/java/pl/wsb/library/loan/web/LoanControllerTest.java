@@ -50,4 +50,45 @@ class LoanControllerTest {
                                 """))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void borrowByIsbnOfUnknownBookIs404() throws Exception {
+        mvc.perform(post("/api/loans/by-isbn").contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"isbn": "0000000000000", "readerEmail": "jan.nowak@example.com", "days": 14}
+                                """))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void borrowByIsbnOfUnavailableBookIs409() throws Exception {
+        // „Rok 1984” ma w data.sql available = false
+        mvc.perform(post("/api/loans/by-isbn").contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"isbn": "9788376489055", "readerEmail": "jan.nowak@example.com", "days": 14}
+                                """))
+                .andExpect(status().isConflict());
+    }
+
+    @Test
+    void borrowByIsbnForInactiveReaderIs409() throws Exception {
+        // Piotr Wiśniewski ma w data.sql active = false
+        mvc.perform(post("/api/loans/by-isbn").contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"isbn": "9788375780635", "readerEmail": "piotr.wisniewski@example.com", "days": 14}
+                                """))
+                .andExpect(status().isConflict());
+    }
+
+    @Test
+    void borrowedBookCannotBeBorrowedAgain() throws Exception {
+        String body = """
+                {"isbn": "9788375780635", "readerEmail": "jan.nowak@example.com", "days": 14}
+                """;
+        mvc.perform(post("/api/loans/by-isbn").contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isCreated());
+        // po wypożyczeniu książka ma available = false
+        mvc.perform(post("/api/loans/by-isbn").contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isConflict());
+    }
 }
