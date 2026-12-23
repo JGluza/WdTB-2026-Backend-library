@@ -81,6 +81,11 @@ public class Reader {
         return account;
     }
 
+    // dezaktywacja czytelnika (PATCH /api/readers/{id}/deactivate)
+    public void deactivate() {
+        this.active = false;
+    }
+
     public List<Loan> getLoans() {
         return loans;
     }

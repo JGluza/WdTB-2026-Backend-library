@@ -26,6 +26,22 @@ public class ReaderService {
         return readers.findAll().stream().map(ReaderResponseDTO::from).toList();
     }
 
+    public ReaderResponseDTO byId(Long id) {
+        return ReaderResponseDTO.from(find(id));
+    }
+
+    // zmiana w encji zarządzanej zapisze się sama przy końcu transakcji
+    @Transactional
+    public ReaderResponseDTO deactivate(Long id) {
+        Reader reader = find(id);
+        reader.deactivate();
+        return ReaderResponseDTO.from(reader);
+    }
+
+    private Reader find(Long id) {
+        return readers.findById(id).orElseThrow(() -> new ReaderNotFoundException(id));
+    }
+
     @Transactional
     public ReaderResponseDTO register(NewReaderRequestDTO request) {
         if (readers.existsByEmail(request.getEmail())) {
