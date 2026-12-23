@@ -7,6 +7,7 @@ import pl.wsb.library.catalog.entity.Book;
 import pl.wsb.library.loan.entity.LoanStatus;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface BookRepository extends JpaRepository<Book, Long> {
 
@@ -18,6 +19,9 @@ public interface BookRepository extends JpaRepository<Book, Long> {
             order by b.title
             """)
     List<Book> booksWithLoanStatus(@Param("status") LoanStatus status);
+
+    // LAB 05: książka po numerze ISBN (wypożyczenie przez POST /api/loans/by-isbn)
+    Optional<Book> findByIsbn(String isbn);
 
     // czy jest już książka o tym numerze ISBN
     boolean existsByIsbn(String isbn);
