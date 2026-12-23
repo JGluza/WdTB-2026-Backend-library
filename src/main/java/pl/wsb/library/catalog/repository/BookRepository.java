@@ -22,4 +22,7 @@ public interface BookRepository extends JpaRepository<Book, Long> {
 
     // LAB 05: książka po numerze ISBN (wypożyczenie przez POST /api/loans/by-isbn)
     Optional<Book> findByIsbn(String isbn);
+
+    // czy jest już książka o tym numerze ISBN
+    boolean existsByIsbn(String isbn);
 }
